@@ -6,352 +6,552 @@
   <title>Murat Demiralay – AI Engineer &amp; Data Scientist</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --light: #64748b;
-      --accent: #2563eb;
-      --border: #e2e8f0;
-      --tag-bg: #eff6ff;
-      --tag-text: #1e40af;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --surface: #1e293b;
-        --text: #f8fafc;
-        --muted: #cbd5e1;
-        --light: #94a3b8;
-        --accent: #60a5fa;
-        --border: #334155;
-        --tag-bg: #1e3a8a;
-        --tag-text: #dbeafe;
-      }
+      --bg: #0b0d10;
+      --surface: #12161c;
+      --surface-2: #171c24;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --dim: #6b7280;
+      --accent: #f5b700;
+      --accent-soft: rgba(245, 183, 0, 0.14);
+      --border: rgba(255, 255, 255, 0.1);
+      --green: #22c55e;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
       color: var(--text);
-      background: var(--bg);
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(245, 183, 0, 0.11), transparent 36%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 22px 22px;
+      line-height: 1.6;
     }
 
-    /* Sticky Top Nav */
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    /* Top Nav */
     nav {
       position: sticky;
       top: 0;
-      background: var(--bg);
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 13, 16, 0.82);
       border-bottom: 1px solid var(--border);
-      padding: 0.75rem 0;
-      margin-bottom: 2.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      font-size: 0.9rem;
-      z-index: 10;
     }
-    nav a {
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-weight: 500;
     }
-    nav a:hover { color: var(--accent); }
+    .nav-links a:hover { color: var(--accent); }
 
-    /* Header */
-    header {
-      display: flex;
-      align-items: center;
-      gap: 1.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.75rem;
-      padding-bottom: 2rem;
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 3rem;
       border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
     }
-    .avatar {
-      width: 135px;
-      height: 135px;
+    .status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      flex-shrink: 0;
-    }
-    .header-content {
-      flex: 1;
-      min-width: 240px;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
     }
     h1 {
       margin: 0;
-      font-size: 2.1rem;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.4rem, 5.2vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 700;
     }
-    .subtitle {
+    .hero-copy {
+      margin: 1.35rem 0 1rem;
+      font-size: 1.08rem;
       color: var(--muted);
-      font-size: 1.05rem;
-      margin: 0.25rem 0 0.85rem;
+      max-width: 60ch;
     }
-    .bio {
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-      font-size: 0.95rem;
+    .hero-copy strong, .highlight {
+      color: var(--text);
+      font-weight: 600;
     }
-    .social-links {
+    .gold { color: var(--accent); font-weight: 600; }
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--dim);
+      margin-bottom: 1.6rem;
+    }
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.75rem;
     }
-    .social-links a {
-      display: inline-block;
-      padding: 0.35rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text);
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.15rem;
+      border-radius: 8px;
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: border-color 0.15s, color 0.15s;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      transition: transform 0.15s, border-color 0.15s;
     }
-    .social-links a:hover {
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.28); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0d10;
       border-color: var(--accent);
-      color: var(--accent);
+    }
+    .btn-primary:hover { background: #ffca28; border-color: #ffca28; }
+
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avatar {
+      width: 210px;
+      height: 210px;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 1px solid rgba(245, 183, 0, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+    .avatar-caption {
+      font-size: 0.78rem;
+      color: var(--dim);
+      text-align: center;
     }
 
     /* Sections */
-    section { margin-bottom: 2.75rem; }
-    h2 {
-      font-size: 1.25rem;
-      margin: 0 0 1rem;
-      padding-bottom: 0.35rem;
+    section {
+      padding: 3.25rem 0;
       border-bottom: 1px solid var(--border);
     }
+    .eyebrow {
+      font-size: 0.84rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    h2 {
+      margin: 0 0 1.35rem;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
 
-    /* Minimal List Rows (Experience & Education) */
-    .row {
+    /* Case Study Layout (Screenshot 2 inspired) */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .case-meta {
+      font-size: 0.84rem;
+      color: var(--dim);
+      margin-bottom: 0.65rem;
+    }
+    .case-summary {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0 0 1rem;
+    }
+    .outcome-box {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+    .outcome-box span { color: var(--accent); font-weight: 700; }
+
+    .diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+    .diagram-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding: 0.65rem 0;
-      border-bottom: 1px dashed var(--border);
+      font-size: 0.76rem;
+      color: var(--dim);
+      margin-bottom: 0.9rem;
     }
-    .row:last-child { border-bottom: none; }
-    .row-main { font-size: 0.98rem; }
-    .row-role { font-weight: 600; }
-    .row-org { color: var(--accent); font-weight: 500; }
-    .row-date {
-      color: var(--light);
+    .pipe-step {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.65rem;
+      align-items: center;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.55rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
       font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
+    }
+    .pipe-step:last-child { margin-bottom: 0; }
+    .pipe-step.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .pipe-num { color: var(--accent); font-size: 0.78rem; }
+    .pipe-sub { display: block; font-size: 0.76rem; color: var(--muted); }
+
+    .stack-strip {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--dim);
     }
 
-    /* Compact Cards Grid (Awards & Projects) */
-    .grid {
+    /* Cards */
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
+      border-radius: 12px;
+      padding: 1.2rem;
     }
-    .card h3 {
-      margin: 0 0 0.3rem;
-      font-size: 0.96rem;
-    }
-    .card p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .card .meta {
-      font-size: 0.8rem;
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
-      margin-bottom: 0.25rem;
-      display: block;
+      margin-bottom: 0.6rem;
     }
+    .card h3 { margin: 0 0 0.35rem; font-size: 1.03rem; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
 
-    /* Skills Tags */
-    .tags {
+    /* Compact Experience & Education */
+    .row {
       display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed var(--border);
     }
+    .row:last-child { border-bottom: none; }
+    .role { font-weight: 600; }
+    .org { color: var(--accent); font-weight: 500; }
+    .date { font-size: 0.86rem; color: var(--dim); }
+
+    /* Skills */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .tag {
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      padding: 0.22rem 0.65rem;
+      padding: 0.3rem 0.72rem;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
-    /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
-      font-size: 0.84rem;
-      color: var(--light);
+      padding-top: 2rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+
+    @media (max-width: 820px) {
+      .hero, .case-grid { grid-template-columns: 1fr; }
+      .avatar { width: 170px; height: 170px; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#awards">Awards</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">Murat Demiralay</a>
+      <div class="nav-links">
+        <a href="#featured">Featured Work</a>
+        <a href="#awards">Awards</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+      </div>
+    </div>
   </nav>
 
-  <header>
-    <img src="Screenshot_20261222_152033_Gallery.jpg" alt="Murat Demiralay" class="avatar" />
-    <div class="header-content">
-      <h1>Murat Demiralay</h1>
-      <p class="subtitle">AI Engineer &amp; Data Scientist &middot; Trier, Germany</p>
-      <p class="bio">
-        Building agentic AI systems, multimodal RAG pipelines, and end-to-end MLOps.
-        M.Sc. in Data Science at Trier University.
-      </p>
-      <div class="social-links">
-        <a href="mailto:dmrlymrt80@gmail.com">Email</a>
-        <a href="https://github.com/muratti18462" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/murat-demiralay-758a22171/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="status-row mono">
+          <span>Hi, I'm Murat Demiralay</span>
+          <span>&middot;</span>
+          <span style="display:inline-flex;align-items:center;gap:0.35rem;color:var(--green);">
+            <span class="dot"></span> open to work
+          </span>
+        </div>
+        <h1>I build AI systems<br />from prototype to production.</h1>
+        <p class="hero-copy">
+          AI Engineer &amp; Data Scientist shipping <strong>agentic workflows, RAG pipelines, and MLOps</strong>.
+          Awarded <span class="gold">1st Place at Allianz Global</span>, built an enterprise process-authoring
+          agent at <span class="highlight">Bosch</span>, and cut multimodal RAG costs by <span class="gold">20% at BASF</span>.
+        </p>
+        <div class="meta-line mono">
+          Trier, Germany &middot; CET (UTC+1) &middot; EN (C1–C2) / DE (B2–C1) &middot; M.Sc. Data Science
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="https://www.linkedin.com/in/murat-demiralay-758a22171/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <a class="btn" href="https://github.com/muratti18462" target="_blank" rel="noopener">GitHub &#8599;</a>
+          <a class="btn btn-primary" href="mailto:dmrlymrt80@gmail.com">Get in touch</a>
+        </div>
       </div>
-    </div>
-  </header>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <div class="row">
-      <div class="row-main"><span class="row-role">AI Engineer</span> &middot; <span class="row-org">Bosch</span></div>
-      <div class="row-date">03/2026 – 12/2026</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><span class="row-role">AI Engineer</span> &middot; <span class="row-org">BASF</span></div>
-      <div class="row-date">09/2025 – 12/2025</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><span class="row-role">AI Engineer</span> &middot; <span class="row-org">Allocnow</span></div>
-      <div class="row-date">05/2024 – 07/2025</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><span class="row-role">Data Scientist</span> &middot; <span class="row-org">Allianz</span></div>
-      <div class="row-date">04/2022 – 11/2023</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><span class="row-role">Data Scientist</span> &middot; <span class="row-org">Defacto</span></div>
-      <div class="row-date">04/2021 – 04/2022</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><span class="row-role">AI Engineer Intern</span> &middot; <span class="row-org">Interprobe</span></div>
-      <div class="row-date">07/2020 – 09/2020</div>
-    </div>
-  </section>
+      <div class="avatar-wrap">
+        <img
+          src="Screenshot_20261222_152033_Gallery.jpg"
+          alt="Murat Demiralay"
+          class="avatar"
+        />
+        <span class="avatar-caption mono">AI Engineer &middot; M.Sc. Data Science</span>
+      </div>
+    </header>
 
-  <section id="education">
-    <h2>Education</h2>
-    <div class="row">
-      <div class="row-main"><span class="row-role">M.Sc. in Data Science</span> &middot; <span class="row-org">Trier University</span></div>
-      <div class="row-date">11/2023 – 12/2026</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><span class="row-role">B.Sc. in Electrical Engineering</span> &middot; <span class="row-org">Yıldız Technical University</span></div>
-      <div class="row-date">09/2016 – 02/2021</div>
-    </div>
-  </section>
+    <section id="featured">
+      <div class="eyebrow mono">// featured case study</div>
+      <h2>Bosch: Agentic Process Construction Chatbot</h2>
+      <div class="case-grid">
+        <div>
+          <div class="case-meta mono">Bosch &middot; AI Engineer &middot; 03/2026 – 12/2026</div>
+          <p class="case-summary">
+            An agentic RAG assistant that turns domain experts' rough process notes into verified,
+            auditable operational procedures—without missing edge cases or hallucinating company rules.
+          </p>
+          <p class="case-summary">
+            It starts by capturing the baseline workflow, probes for <span class="highlight">blind spots</span>
+            (missing checks, exceptions, dependencies), retrieves internal PDFs using a
+            <span class="highlight">hierarchy-aware RAG</span> index enriched with new findings, and proposes
+            step-by-step drafts for <span class="highlight">human approval</span>.
+          </p>
+          <div class="outcome-box">
+            <span>Why HR cares:</span> Combines persistent PostgreSQL memory with strict input/output
+            guardrails so teams get compliant, traceable process reports instead of unverified chat output.
+          </div>
+          <div class="stack-strip mono">
+            Agentic RAG &middot; Hierarchical PDF Indexing &middot; PostgreSQL Memory &middot; Guardrails &middot; HITL
+          </div>
+        </div>
 
-  <section id="awards">
-    <h2>Awards</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="meta">1st Place &middot; Allianz Global</span>
-        <h3>Data Science Solution Award</h3>
-        <p>Predicted life-threatening driver situations during accidents using real-time car telemetry data.</p>
+        <div class="diagram">
+          <div class="diagram-top mono">
+            <span>fig. process-agent pipeline</span>
+            <span>07 stages</span>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num mono">01</span>
+            <div>Expert Intake<span class="pipe-sub">Captures initial process sketch &amp; goals</span></div>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num mono">02</span>
+            <div>Blind-Spot Probing<span class="pipe-sub">Asks targeted questions on missing systems &amp; risks</span></div>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num mono">03</span>
+            <div>Hierarchical RAG<span class="pipe-sub">Company PDFs structured by hierarchy + new facts</span></div>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num mono">04</span>
+            <div>Step-by-Step Approvals<span class="pipe-sub">Human-in-the-loop sign-off per stage</span></div>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num mono">05</span>
+            <div>PostgreSQL Memory<span class="pipe-sub">Persists state, decisions &amp; audit trail</span></div>
+          </div>
+          <div class="pipe-step active">
+            <span class="pipe-num mono">06</span>
+            <div>Input / Output Guardrails<span class="pipe-sub">Policy, safety &amp; schema validation</span></div>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num mono">07</span>
+            <div>Grounded Process Report<span class="pipe-sub">Exportable, approved documentation</span></div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <span class="meta">3rd Place &middot; Yıldız Technical University</span>
-        <h3>Building Energy Management</h3>
-        <p>Awarded in the Environmentally Friendly Building Energy Management Systems competition across EEE departments.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Stock Agent App</h3>
-        <p>Multi-agent forecasting with Prophet, Yahoo Finance API, and Streamlit.</p>
+    <section id="awards">
+      <div class="eyebrow mono">// recognition</div>
+      <h2>Awards</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">1st Place &middot; Allianz Global</span>
+          <h3>Data Science Solution Award</h3>
+          <p>Team solution using car telemetry data to predict life-threatening driver situations during accidents (Allianz Turkey).</p>
+        </div>
+        <div class="card">
+          <span class="badge">3rd Place &middot; Yıldız Technical University</span>
+          <h3>Building Energy Management</h3>
+          <p>University-wide engineering competition across all Electrical-Electronic Engineering departments.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>GDPR RAG Chatbot</h3>
-        <p>RAG Q&amp;A system using FAISS and Facebook OPT.</p>
-      </div>
-      <div class="card">
-        <h3>Weather Rain Prediction</h3>
-        <p>CI/CD pipeline deployed on Kubernetes (GCP) via GitHub Actions.</p>
-      </div>
-      <div class="card">
-        <h3>Wine Class Prediction</h3>
-        <p>Flask CI/CD workflows with Jenkins deployed on AWS EC2.</p>
-      </div>
-      <div class="card">
-        <h3>Churn Prediction Dashboard</h3>
-        <p>End-to-end ML workflow with an interactive Streamlit UI.</p>
-      </div>
-      <div class="card">
-        <h3>Sentiment Analysis (German Tweets)</h3>
-        <p>NLP sentiment classification using transformer language models.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills">
-    <h2>Core Stack</h2>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">PyTorch</span>
-      <span class="tag">TensorFlow</span>
-      <span class="tag">LangChain</span>
-      <span class="tag">LangGraph</span>
-      <span class="tag">LlamaIndex</span>
-      <span class="tag">FAISS / RAG</span>
-      <span class="tag">LoRA</span>
-      <span class="tag">FastAPI</span>
-      <span class="tag">Docker</span>
-      <span class="tag">Kubernetes</span>
-      <span class="tag">AWS</span>
-      <span class="tag">Azure</span>
-      <span class="tag">GCP</span>
-      <span class="tag">Databricks</span>
-      <span class="tag">MLflow</span>
-      <span class="tag">Airflow</span>
-      <span class="tag">SQL / NoSQL</span>
-      <span class="tag">Power BI</span>
-    </div>
-  </section>
+    <section id="projects">
+      <div class="eyebrow mono">// selected builds</div>
+      <h2>Projects</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Stock Agent App</h3>
+          <p>Multi-agent forecasting with Prophet, Yahoo Finance API, and Streamlit.</p>
+        </div>
+        <div class="card">
+          <h3>GDPR RAG Chatbot</h3>
+          <p>Document-grounded Q&amp;A using FAISS and Facebook OPT.</p>
+        </div>
+        <div class="card">
+          <h3>Weather Rain Pipeline</h3>
+          <p>Automated CI/CD deployment on Kubernetes (GCP) via GitHub Actions.</p>
+        </div>
+        <div class="card">
+          <h3>Wine Class MLOps</h3>
+          <p>Flask CI/CD workflows in Jenkins deployed on AWS EC2.</p>
+        </div>
+        <div class="card">
+          <h3>Churn Dashboard</h3>
+          <p>End-to-end churn prediction with an interactive Streamlit UI.</p>
+        </div>
+        <div class="card">
+          <h3>German Tweet Sentiment</h3>
+          <p>NLP sentiment classification using transformer models.</p>
+        </div>
+      </div>
+    </section>
 
-  <footer>
-    <span>&copy; 2026 Murat Demiralay</span>
-    <span>English (C1–C2) &middot; German (B2–C1)</span>
-  </footer>
+    <section id="experience">
+      <div class="eyebrow mono">// track record</div>
+      <h2>Experience</h2>
+      <div class="row">
+        <div><span class="role">AI Engineer</span> &middot; <span class="org">Bosch</span></div>
+        <div class="date mono">03/2026 – 12/2026</div>
+      </div>
+      <div class="row">
+        <div><span class="role">AI Engineer</span> &middot; <span class="org">BASF</span></div>
+        <div class="date mono">09/2025 – 12/2025</div>
+      </div>
+      <div class="row">
+        <div><span class="role">AI Engineer</span> &middot; <span class="org">Allocnow</span></div>
+        <div class="date mono">05/2024 – 07/2025</div>
+      </div>
+      <div class="row">
+        <div><span class="role">Data Scientist</span> &middot; <span class="org">Allianz</span></div>
+        <div class="date mono">04/2022 – 11/2023</div>
+      </div>
+      <div class="row">
+        <div><span class="role">Data Scientist</span> &middot; <span class="org">Defacto</span></div>
+        <div class="date mono">04/2021 – 04/2022</div>
+      </div>
+      <div class="row">
+        <div><span class="role">AI Engineer Intern</span> &middot; <span class="org">Interprobe</span></div>
+        <div class="date mono">07/2020 – 09/2020</div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="eyebrow mono">// background</div>
+      <h2>Education</h2>
+      <div class="row">
+        <div><span class="role">M.Sc. in Data Science</span> &middot; <span class="org">Trier University</span></div>
+        <div class="date mono">11/2023 – 12/2026</div>
+      </div>
+      <div class="row">
+        <div><span class="role">B.Sc. in Electrical Engineering</span> &middot; <span class="org">Yıldız Technical University</span></div>
+        <div class="date mono">09/2016 – 02/2021</div>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">LangGraph / LangChain</span>
+          <span class="tag">Hierarchical RAG</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Docker &amp; Kubernetes</span>
+          <span class="tag">AWS / Azure / GCP</span>
+          <span class="tag">Databricks</span>
+          <span class="tag">MLflow &amp; Airflow</span>
+          <span class="tag">Power BI</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Murat Demiralay</span>
+      <span class="mono">muratti18462.github.io</span>
+    </footer>
+  </div>
 
 </body>
 </html>
