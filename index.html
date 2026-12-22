@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOUR_NAME – AI Engineer &amp; Data Scientist</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --tag-bg: #eff6ff;
+      --tag-text: #1e40af;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --light: #94a3b8;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --border: #334155;
+        --tag-bg: #1e3a8a;
+        --tag-text: #dbeafe;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Sticky Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      z-index: 10;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* Header */
+    header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.15rem;
+      margin: 0.35rem 0 1rem;
+    }
+    .bio {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      max-width: 720px;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .social-links a {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .social-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section { margin-bottom: 3rem; }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+
+    /* Timeline / Experience & Education Items */
+    .entry {
+      margin-bottom: 1.75rem;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .entry-title {
+      font-weight: 650;
+      font-size: 1.05rem;
+    }
+    .entry-company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .entry-date {
+      color: var(--light);
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .entry ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .entry li { margin-bottom: 0.3rem; }
+
+    /* Cards Grid (Projects & Awards) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem;
+    }
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .card .meta {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    /* Skills Tags */
+    .skill-group { margin-bottom: 1.1rem; }
+    .skill-group-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Certificates Two-Column List */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .cert-provider {
+      font-weight: 650;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+    .cert-grid ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .cert-grid li { margin-bottom: 0.25rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#awards">Awards</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certificates">Certificates</a>
+  </nav>
+
+  <header>
+    <h1>YOUR_NAME</h1>
+    <p class="subtitle">AI Engineer &amp; Data Scientist &middot; Trier, Germany</p>
+    <p class="bio">
+      AI Engineer specializing in agentic AI systems, multimodal RAG pipelines, and end-to-end MLOps.
+      Currently completing an M.Sc. in Data Science at Trier University, with industry experience across
+      Bosch, BASF, Allocnow, Allianz, and Defacto. Fluent in English (C1–C2) and German (B2–C1).
+    </p>
+    <div class="social-links">
+      <a href="mailto:YOUR_EMAIL@example.com">Email</a>
+      <a href="https://github.com/YOUR_GITHUB" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+    </div>
+  </header>
+
+  <section id="experience">
+    <h2>Work Experience</h2>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">AI Engineer &middot; <span class="entry-company">Bosch</span></span>
+        <span class="entry-date">03/2026 – 12/2026</span>
+      </div>
+      <ul>
+        <li>Developed an agentic AI system for a production process chatbot, implementing agent orchestration, contextual reasoning, and multi-step task execution.</li>
+        <li>Built an end-to-end sensor anomaly detection framework for highly imbalanced production data using Python, reducing yield loss to 0.09%.</li>
+        <li>Applied wafer defect detection by combining Monte Carlo simulations with density-based modelling to improve early fault identification and root-cause analysis.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">AI Engineer &middot; <span class="entry-company">BASF</span></span>
+        <span class="entry-date">09/2025 – 12/2025</span>
+      </div>
+      <ul>
+        <li>Developed an end-to-end multimodal RAG pipeline using Databricks, FAISS vector index, and GPT-4o, leveraging agentic LLM workflows to reduce costs by 20%.</li>
+        <li>Utilized Microsoft Azure (Azure Deployment, Azure Portal) and Power Automate to translate business requirements into technical solutions.</li>
+        <li>Supported cross-functional communication and stakeholder management by creating performance reports and visual dashboards for data quality monitoring.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">AI Engineer &middot; <span class="entry-company">Allocnow</span></span>
+        <span class="entry-date">05/2024 – 07/2025</span>
+      </div>
+      <ul>
+        <li>Developed a text-matching algorithm to extract information from unstructured text and perform matching analysis.</li>
+        <li>Fine-tuned NER models and integrated RAG techniques with LoRA-based LLM fine-tuning, increasing baseline matching accuracy by 15%.</li>
+        <li>Built and deployed a full end-to-end CI/CD pipeline using FastAPI and Docker, served on AWS with REST APIs.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Data Scientist &middot; <span class="entry-company">Allianz</span></span>
+        <span class="entry-date">04/2022 – 11/2023</span>
+      </div>
+      <ul>
+        <li>Designed, tested, validated, versioned, monitored, and deployed ML models using Git, MLflow, Pytest, Docker, Airflow, Spark, PySpark, and Jenkins.</li>
+        <li>Assessed individual customer risk to clear portfolios of high-risk profiles, decreasing the risk ratio by 10% through predictive modelling.</li>
+        <li>Segmented customers and vehicles using unsupervised learning (k-prototype, DBSCAN, PCA, agglomerative clustering) to increase interpretability.</li>
+        <li>Deployed a periodically retrained churn model in a high-inflation environment, reducing the churn rate by 8% with business stakeholders.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Data Scientist &middot; <span class="entry-company">Defacto</span></span>
+        <span class="entry-date">04/2021 – 04/2022</span>
+      </div>
+      <ul>
+        <li>Collected, processed, and cleaned raw data using SQL Server functions and variables.</li>
+        <li>Developed weekly sales forecasting models using classical time-series and ML algorithms, improving predictive accuracy by 15%.</li>
+        <li>Analyzed large-scale datasets on Google Cloud Platform (GCP) and built Power BI dashboards to visualize sales KPIs for management.</li>
+        <li>Managed the full Data Science lifecycle from preprocessing and feature engineering to evaluation, monitoring, and stakeholder storytelling.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">AI Engineer Intern &middot; <span class="entry-company">Interprobe</span></span>
+        <span class="entry-date">07/2020 – 09/2020</span>
+      </div>
+      <ul>
+        <li>Gained hands-on experience with Deep Learning architectures (CNN, RNN, LSTM) and Big Data distributed systems (Hadoop, Apache Spark).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">M.Sc. in Data Science &middot; <span class="entry-company">Trier University</span></span>
+        <span class="entry-date">11/2023 – 12/2026</span>
+      </div>
+      <ul>
+        <li>Specialized in Deep Learning, NLP, LLMs, AI Agents, Chatbots, Computer Science, Data Analytics, and Research.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">B.Sc. in Electrical Engineering &middot; <span class="entry-company">Yıldız Technical University</span></span>
+        <span class="entry-date">09/2016 – 02/2021</span>
+      </div>
+      <ul>
+        <li>Focus on Mathematics, Statistics, MATLAB, C, C++, Informatics, and Physics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="awards">
+    <h2>Awards &amp; Honors</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="meta">1st Place &middot; Allianz Global</span>
+        <h3>Data Science Solution Award</h3>
+        <p>Awarded 1st place globally at Allianz Turkey for a team project using real-time car telemetry data to predict life-threatening situations for drivers during accidents.</p>
+      </div>
+      <div class="card">
+        <span class="meta">3rd Place &middot; Yıldız Technical University</span>
+        <h3>Environmentally Friendly Building Energy Management Systems</h3>
+        <p>Earned 3rd place among all Electrical-Electronic Engineering departments in the university-wide undergraduate engineering competition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Selected Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Stock Agent App</h3>
+        <p>Multi-agent AI system for stock market forecasting integrating Prophet and Yahoo Finance APIs with a real-time Streamlit dashboard.</p>
+      </div>
+      <div class="card">
+        <h3>GDPR RAG Chatbot</h3>
+        <p>Retrieval-Augmented Generation chatbot using FAISS and Facebook OPT for specialized GDPR question answering.</p>
+      </div>
+      <div class="card">
+        <h3>Weather Rain Prediction</h3>
+        <p>End-to-end CI/CD pipeline for automated deployment on Kubernetes (GCP) using GitHub Actions and version control.</p>
+      </div>
+      <div class="card">
+        <h3>Wine Class Prediction</h3>
+        <p>Flask CI/CD workflows built in Jenkins to automate building, testing, and deployment on AWS EC2.</p>
+      </div>
+      <div class="card">
+        <h3>Churn Prediction Dashboard</h3>
+        <p>End-to-end customer churn prediction workflow wrapped in a fully interactive Streamlit dashboard.</p>
+      </div>
+      <div class="card">
+        <h3>Crowdfunding Campaign Prediction</h3>
+        <p>Predictive modelling and EDA for Kickstarter campaign success using full data science workflows.</p>
+      </div>
+      <div class="card">
+        <h3>Hotel Time-Series Analysis</h3>
+        <p>Time-series forecasting on hotel clickstream data to uncover user behavior and booking trends.</p>
+      </div>
+      <div class="card">
+        <h3>Sentiment Analysis (German Tweets)</h3>
+        <p>NLP sentiment classification pipeline for German-language tweets using modern language models.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+
+    <div class="skill-group">
+      <div class="skill-group-title">AI, LLMs &amp; Machine Learning</div>
+      <div class="tags">
+        <span class="tag">PyTorch</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">Hugging Face</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">LangGraph</span>
+        <span class="tag">LlamaIndex</span>
+        <span class="tag">RAG &amp; FAISS</span>
+        <span class="tag">LoRA Fine-tuning</span>
+        <span class="tag">Scikit-learn</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Programming &amp; APIs</div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL / NoSQL</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">R</span>
+        <span class="tag">C / C++</span>
+        <span class="tag">JavaScript / HTML / CSS</span>
+        <span class="tag">Kotlin</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Cloud &amp; MLOps</div>
+      <div class="tags">
+        <span class="tag">AWS</span>
+        <span class="tag">Microsoft Azure</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">MLflow</span>
+        <span class="tag">Airflow</span>
+        <span class="tag">Kubeflow</span>
+        <span class="tag">DVC</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Linux</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Data Visualization &amp; Tools</div>
+      <div class="tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">Google Data Studio</span>
+        <span class="tag">Shiny / Tidyverse</span>
+        <span class="tag">Power Automate</span>
+        <span class="tag">Jira &amp; Confluence</span>
+        <span class="tag">Poetry</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div class="cert-grid">
+      <div>
+        <div class="cert-provider">Coursera</div>
+        <ul>
+          <li>Machine Learning</li>
+          <li>Neural Networks and Deep Learning</li>
+          <li>Structuring Machine Learning Projects</li>
+        </ul>
+      </div>
+      <div>
+        <div class="cert-provider">Udemy</div>
+        <ul>
+          <li>Deployment of Machine Learning Projects</li>
+          <li>LLM Engineering: Master AI/ML, LLMs &amp; Agents</li>
+          <li>Master RAG: Retrieval Augmented Generation Systems</li>
+          <li>Ultimate AWS Certified Cloud Practitioner</li>
+        </ul>
+      </div>
+      <div>
+        <div class="cert-provider">Datacamp</div>
+        <ul>
+          <li>Big Data Fundamentals with PySpark</li>
+          <li>Introduction to PySpark</li>
+        </ul>
+      </div>
+      <div>
+        <div class="cert-provider">IBM</div>
+        <ul>
+          <li>Generative AI: Introduction and Application</li>
+          <li>Generative AI: Prompt Engineering Basics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 YOUR_NAME</span>
+    <span>Languages: English (C1–C2) &middot; German (B2–C1)</span>
+  </footer>
+
+</body>
+</html>
